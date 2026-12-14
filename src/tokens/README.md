@@ -163,4 +163,5 @@ overrides the input instead. The same goes for colour tokens under
   line height and family in one declaration; there is no `--font-size-*` scale
   to get half-applied.
 - **Inputs take an outline, never a border.** A border would reflow the field on
-  focus; `--outline-width` sits outside the box.
+  focus. A field draws its `--outline-width` ring inside its edge, where no
+  clipping container can cut it.

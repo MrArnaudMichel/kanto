@@ -65,6 +65,8 @@ export class KtPromptInput extends KtElement {
         border: var(--border-width) solid var(--border-field);
         border-radius: var(--border-radius-card);
         outline: var(--outline-width) solid transparent;
+        /* Inside the box: no container that clips can cut it. */
+        outline-offset: calc(-1 * var(--outline-width));
         transition: outline-color var(--duration-instant);
       }
       .field:hover {

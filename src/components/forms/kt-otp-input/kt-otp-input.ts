@@ -70,6 +70,8 @@ export class KtOtpInput extends KtElement {
         border: var(--border-width) solid var(--border-field);
         border-radius: var(--radius-input);
         outline: var(--outline-width) solid transparent;
+        /* Inside the box: no container that clips can cut it. */
+        outline-offset: calc(-1 * var(--outline-width));
         caret-color: var(--color-primary-base);
         transition: outline-color var(--duration-instant);
       }

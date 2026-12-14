@@ -37,7 +37,8 @@ const PHONE_STATE = /^([a-z]{2}):(\d*)$/;
  *
  * Borderless by design: the field is a fill on `--color-dark-12` that gains a
  * 2px *outline* — grey on hover, primary on focus, danger on error. An outline
- * sits outside the box, so nothing reflows when the state changes.
+ * takes no room, so nothing reflows when the state changes, and it is drawn
+ * inside the field's edge, so no container that clips can cut it.
  *
  * The element is form-associated: it serialises into `FormData` under its
  * `name`, resets with the form, and reports validity like a native input.
@@ -96,10 +97,12 @@ export class KtInput extends KtElement {
            text colour, and hover flashed near-white before settling. */
         border: var(--border-width) solid var(--border-field);
         outline: var(--outline-width) solid transparent;
+        /* Inside the box: no container that clips can cut it. */
+        outline-offset: calc(-1 * var(--outline-width));
         transition: outline-color var(--duration-instant);
       }
 
-      /* Outline, never border: it sits outside the box, so hover and focus
+      /* Outline, never border: it takes no room, so hover and focus
          change nothing about the layout. */
       .field:hover {
         outline: var(--outline-width) solid var(--color-text-700);

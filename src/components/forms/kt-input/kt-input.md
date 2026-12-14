@@ -3,8 +3,10 @@
 A single-line text field.
 
 Kanto fields are borderless: a fill on `--color-dark-12` that gains a 2px
-**outline** — grey on hover, primary on focus, danger on error. An outline sits
-outside the box, so none of those states reflow the layout.
+**outline** — grey on hover, primary on focus, danger on error. An outline takes
+no room, so none of those states reflow the layout, and it is drawn inside the
+field's edge, so no container that clips — a scrolling panel with no padding, a
+table cell — can cut it.
 
 ```html
 <kt-input placeholder="Search everything..." icon="search"></kt-input>

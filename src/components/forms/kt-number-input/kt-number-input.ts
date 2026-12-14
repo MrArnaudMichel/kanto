@@ -99,6 +99,8 @@ export class KtNumberInput extends KtElement {
         /* Keeps a rolling number inside the field. */
         overflow: clip;
         outline: var(--outline-width) solid transparent;
+        /* Inside the box: no container that clips can cut it. */
+        outline-offset: calc(-1 * var(--outline-width));
         transition: outline-color var(--duration-instant);
       }
       .field:hover {
