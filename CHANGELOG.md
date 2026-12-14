@@ -5,6 +5,53 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] — 2026-12-14
+
+### Added
+
+- **`kt-bottom-nav`** — the tab bar along the bottom of a phone screen: three
+  to five destinations, each an icon over its label, the current one on a
+  pill. It takes the same items as `kt-sub-menu-navigation` and fires the same
+  cancelable `kt-navigate`, so one list feeds the sidebar on a wide screen and
+  the bar on a phone. With `fixed` it pins itself to the bottom, clear of the
+  home indicator.
+- **`kt-rating`** — a rating out of a few stars. To give one, it is a radio
+  group and a form control: arrow keys, a second click to take it back, a
+  `required` that stops the form. To show one (`readonly`), it is one image
+  named by its value, with fractions drawn: 4.3 fills three tenths of the
+  fifth star.
+- **`kt-carousel`** — a row of slides that scrolls sideways, one stop at a
+  time, on the browser's own scroller with snap points: a swipe, a trackpad
+  and the arrow keys move it, with Previous, Next and a dot per stop under it.
+  `per-view` shows several slides at once. Nothing turns by itself.
+
+### Fixed
+
+- **kt-header**'s menu on a phone let the page scroll behind it. The page now
+  holds still while the menu is open, a menu taller than the screen scrolls
+  within it, and widening the screen past the breakpoint closes it. The lock
+  is on `<html>` alone: an application that also set `overflow: hidden` on
+  `<body>` to hold the page made the body a scroller, and a sticky header,
+  opened on a page scrolled down, left the screen with its own close button.
+  Remove such a lock of your own: the header holds the page itself.
+- A field's hover, focus and error ring is drawn inside its edge, not 2px
+  outside it. A container that clips — `overflow: auto` with no padding, a
+  scrolling `kt-app-shell` main or sidebar, a table cell — cut it off along
+  the edge the field touched. Every field: `kt-input`, `kt-textarea`,
+  `kt-select`, `kt-number-input`, `kt-input-menu`, `kt-multi-select`,
+  `kt-prompt-input`, `kt-date-input`, `kt-time-input`, `kt-date-picker`,
+  `kt-color-picker`, `kt-otp-input`.
+
+- **kt-card** takes its media from its own children only. A card holding
+  other cards — a section around a gallery — reserved an empty media well as
+  soon as one of them had a picture.
+- **kt-chart** draws on whole pixels. Given a container a fraction of a pixel
+  wide, it drew its SVG on that fraction, and WebKitGTK showed the whole chart
+  blurred; its tooltip, centred on a percentage of its own width, landed its
+  text between two pixels.
+- **kt-chart**'s tooltip takes the popovers' shadow, none in the dark theme,
+  rather than the toasts' wide halo, which read as a blur around it.
+
 ## [1.12.0] — 2026-10-26
 
 ### Added
