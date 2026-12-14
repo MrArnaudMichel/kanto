@@ -6,7 +6,13 @@ import '../../../styles.css';
 import './kt-header.js';
 import type { KtHeader } from 'kanto-ds';
 
-afterEach(() => page.viewport(414, 896));
+afterEach(async () => {
+  window.scrollTo(0, 0);
+  await page.viewport(414, 896);
+});
+
+const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+const menuButton = (el: KtHeader) => el.shadowRoot!.querySelector<HTMLElement>('.menu-button')!;
 
 describe('kt-header, collapsed', () => {
   it('keeps its actions and its menu at the end of the bar, the brand at the start', async () => {
@@ -30,5 +36,74 @@ describe('kt-header, collapsed', () => {
     expect(menu.left - actions.right).toBeLessThan(24);
     expect(brand.left - bar.left).toBeLessThanOrEqual(padding + 1);
     expect(actions.left - brand.right).toBeGreaterThan(100);
+  });
+});
+
+describe('kt-header, the menu open on a phone', () => {
+  const PAGE = `<div><kt-header sticky>
+      <a slot="brand" href="/">KANTO</a>
+      <div slot="menu" style="height: 2000px">Menu</div>
+    </kt-header><div style="height: 4000px">Page</div></div>`;
+
+  it('holds the page still behind it, and lets it go when it closes', async () => {
+    await page.viewport(390, 800);
+    const wrap = await fixture<HTMLDivElement>(PAGE);
+    const el = wrap.querySelector<KtHeader>('kt-header')!;
+    menuButton(el).click();
+    await el.updateComplete;
+    expect(getComputedStyle(document.documentElement).overflow).toBe('hidden');
+    el.closeMenu();
+    await el.updateComplete;
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
+  });
+
+  it('stays in view, its menu button too, when opened on a scrolled page', async () => {
+    await page.viewport(390, 800);
+    const wrap = await fixture<HTMLDivElement>(PAGE);
+    const el = wrap.querySelector<KtHeader>('kt-header')!;
+    window.scrollTo(0, 1500);
+    await frame();
+    menuButton(el).click();
+    await el.updateComplete;
+    await frame();
+    expect(el.getBoundingClientRect().top).toBe(0);
+    expect(
+      el.shadowRoot!.querySelector('.menu-button')!.getBoundingClientRect().top,
+    ).toBeGreaterThanOrEqual(0);
+  });
+
+  it('scrolls a menu taller than the screen within the screen', async () => {
+    await page.viewport(390, 800);
+    const wrap = await fixture<HTMLDivElement>(PAGE);
+    const el = wrap.querySelector<KtHeader>('kt-header')!;
+    menuButton(el).click();
+    await el.updateComplete;
+    const panel = el.shadowRoot!.querySelector<HTMLElement>('.panel')!;
+    expect(panel.getBoundingClientRect().bottom).toBeLessThanOrEqual(800);
+    expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight);
+    expect(getComputedStyle(panel).overscrollBehaviorY).toBe('contain');
+  });
+
+  it('closes, and lets the page go, when the screen widens past the breakpoint', async () => {
+    await page.viewport(390, 800);
+    const wrap = await fixture<HTMLDivElement>(PAGE);
+    const el = wrap.querySelector<KtHeader>('kt-header')!;
+    menuButton(el).click();
+    await el.updateComplete;
+    await page.viewport(1200, 800);
+    await frame();
+    await el.updateComplete;
+    expect(el.isMenuOpen).toBe(false);
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
+  });
+
+  it('lets the page go when it leaves the page open', async () => {
+    await page.viewport(390, 800);
+    const wrap = await fixture<HTMLDivElement>(PAGE);
+    const el = wrap.querySelector<KtHeader>('kt-header')!;
+    menuButton(el).click();
+    await el.updateComplete;
+    el.remove();
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
   });
 });

@@ -3,6 +3,7 @@ import { property, state } from 'lit/decorators.js';
 import { KtElement, defineElement } from '#internal/kt-element';
 import { emit } from '#internal/events';
 import { strings } from '#internal/strings';
+import { lockScroll, unlockScroll } from '#internal/scroll-lock';
 import '../../core/kt-button/kt-button.js';
 
 /**
@@ -23,6 +24,10 @@ import '../../core/kt-button/kt-button.js';
  *   from the default slot because a node can only be assigned to one slot; put
  *   a compact copy of the navigation here.
  * @slot bottom - A second row under the bar — sub-navigation, a breadcrumb.
+ *
+ * While the menu is open the page behind it holds still, and a menu taller
+ * than the screen scrolls within it. Widening the screen past the breakpoint
+ * closes the menu.
  *
  * @csspart base - The `<header>`.
  * @csspart bar - The main row.
@@ -168,10 +173,15 @@ export class KtHeader extends KtElement {
           display: none;
         }
 
+        /* The page holds still behind the open menu, so the menu scrolls
+           itself, down to the bottom of the screen and no further: its
+           max-height is set from where it starts (see updated()). */
         .panel.open {
           display: block;
           padding: 0 var(--padding-card) var(--padding-form);
           border-top: var(--border-width) solid var(--border-subtle);
+          overflow-y: auto;
+          overscroll-behavior: contain;
         }
       }
     `,
@@ -210,6 +220,50 @@ export class KtHeader extends KtElement {
   private toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     emit(this, 'kt-menu-toggle', { open: this.menuOpen });
+  }
+
+  /** The breakpoint of the styles above; listened to only while the menu is open. */
+  private narrowQuery: MediaQueryList | null = null;
+  private holdsPage = false;
+
+  private onWiden = (event: MediaQueryListEvent): void => {
+    if (!event.matches) this.closeMenu();
+  };
+
+  private holdPage(hold: boolean): void {
+    if (hold === this.holdsPage) return;
+    this.holdsPage = hold;
+    if (hold) {
+      lockScroll();
+      this.narrowQuery = window.matchMedia('(max-width: 899px)');
+      this.narrowQuery.addEventListener('change', this.onWiden);
+    } else {
+      unlockScroll();
+      this.narrowQuery?.removeEventListener('change', this.onWiden);
+      this.narrowQuery = null;
+    }
+  }
+
+  override updated(): void {
+    this.holdPage(this.menuOpen);
+    const panel = this.renderRoot.querySelector<HTMLElement>('.panel');
+    if (!panel) return;
+    // Down to the bottom of the screen, from wherever the panel starts — under
+    // a bar that may carry a safe-area inset or a second row.
+    panel.style.maxHeight = this.menuOpen
+      ? `calc(100dvh - ${Math.max(0, Math.round(panel.getBoundingClientRect().top))}px)`
+      : '';
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.holdPage(false);
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // Moved in the page while open: hold it again.
+    if (this.hasUpdated) this.holdPage(this.menuOpen);
   }
 
   override render(): TemplateResult {
