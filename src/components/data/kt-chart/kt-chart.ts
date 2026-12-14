@@ -261,7 +261,9 @@ export class KtChart extends KtElement {
         font: var(--font-normal-small);
         background: var(--surface-inverted);
         border-radius: var(--border-radius);
-        box-shadow: var(--shadow-toast);
+        /* A popover's shadow, like the other floating surfaces: none in the
+           dark theme, where a wide halo reads as a blur. */
+        box-shadow: var(--shadow-popover);
         pointer-events: none;
       }
 
@@ -498,12 +500,29 @@ export class KtChart extends KtElement {
     // would scale the 2px strokes along with it.
     this.observer = new ResizeObserver(([entry]) => {
       if (!entry) return;
-      this.box = { width: entry.contentRect.width, height: this.height };
+      // Whole pixels: an SVG laid out on a fraction of one is drawn blurred
+      // (WebKitGTK, and any browser once it is composited).
+      this.box = { width: Math.floor(entry.contentRect.width), height: this.height };
     });
   }
 
   override firstUpdated(): void {
     if (this.plot) this.observer?.observe(this.plot);
+  }
+
+  override updated(): void {
+    // The tooltip centres itself with a percentage of its own width, which
+    // lands its text between two device pixels half the time: blurred. Nudge
+    // it back onto the grid.
+    const tooltip = this.renderRoot.querySelector<HTMLElement>('.tooltip');
+    if (!tooltip) return;
+    tooltip.style.translate = '';
+    const rect = tooltip.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    const snap = (v: number): number => Math.round(v * ratio) / ratio - v;
+    const dx = snap(rect.x);
+    const dy = snap(rect.y);
+    if (dx || dy) tooltip.style.translate = `${dx}px ${dy}px`;
   }
 
   override disconnectedCallback(): void {
@@ -934,7 +953,11 @@ export class KtChart extends KtElement {
       );
     }
 
-    return html`<div class=${`tooltip ${side}`} style=${`left:${x}px;top:${y}px`} role="status">
+    return html`<div
+      class=${`tooltip ${side}`}
+      style=${`left:${Math.round(x)}px;top:${Math.round(y)}px`}
+      role="status"
+    >
       <strong>${tooltip.title}</strong>
       ${tooltip.subtitle ? html`<span class="tooltip-subtitle">${tooltip.subtitle}</span>` : nothing}
       ${tooltip.rows.map(

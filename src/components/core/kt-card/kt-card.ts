@@ -224,7 +224,9 @@ export class KtCard extends KtElement {
   }
 
   override render(): TemplateResult {
-    const hasMedia = Boolean(this.image) || this.querySelector('[slot="media"]') !== null;
+    // A direct child only: a card holding other cards (a gallery in a
+    // section) must not take their media for its own.
+    const hasMedia = Boolean(this.image) || this.querySelector(':scope > [slot="media"]') !== null;
 
     return html`<div
       part="base"

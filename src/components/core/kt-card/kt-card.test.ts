@@ -68,6 +68,16 @@ describe('kt-card', () => {
     expect(full.shadowRoot!.querySelector('.footer')!.classList.contains('empty')).toBe(false);
   });
 
+  it('takes media from its own children only, not from cards nested in it', async () => {
+    const el = await fixture<KtCard>(
+      '<kt-card><kt-card><img slot="media" alt="" /></kt-card></kt-card>',
+    );
+    expect(el.shadowRoot!.querySelector('.media')).toBeNull();
+    const inner = el.querySelector<KtCard>('kt-card')!;
+    await inner.updateComplete;
+    expect(inner.shadowRoot!.querySelector('.media')).not.toBeNull();
+  });
+
   it('renders no media well without an image', async () => {
     const el = await fixture<KtCard>('<kt-card>Content</kt-card>');
     expect(el.shadowRoot!.querySelector('.media')).toBeNull();
