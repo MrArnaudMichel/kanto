@@ -1,7 +1,7 @@
 {
   "name": "kanto-ds",
   "version": "1.12.0",
-  "description": "Eighty accessible web components for dashboards, admin tools and forms — themeable in one line, in React, Vue, Angular, Svelte or plain HTML.",
+  "description": "Eighty-three accessible web components for dashboards, admin tools and forms — themeable in one line, in React, Vue, Angular, Svelte or plain HTML.",
   "keywords": [
     "design-system",
     "web-components",
@@ -134,6 +134,10 @@
     "./components/data/kt-chart": {
       "types": "./dist/components/data/kt-chart/kt-chart.d.ts",
       "default": "./dist/components/data/kt-chart/kt-chart.js"
+    },
+    "./components/data/kt-carousel": {
+      "types": "./dist/components/data/kt-carousel/kt-carousel.d.ts",
+      "default": "./dist/components/data/kt-carousel/kt-carousel.js"
     },
     "./components/data/kt-chat-message": {
       "types": "./dist/components/data/kt-chat-message/kt-chat-message.d.ts",
@@ -275,6 +279,10 @@
       "types": "./dist/components/forms/kt-toggle/kt-toggle.d.ts",
       "default": "./dist/components/forms/kt-toggle/kt-toggle.js"
     },
+    "./components/forms/kt-rating": {
+      "types": "./dist/components/forms/kt-rating/kt-rating.d.ts",
+      "default": "./dist/components/forms/kt-rating/kt-rating.js"
+    },
     "./components/navigation/kt-app-shell": {
       "types": "./dist/components/navigation/kt-app-shell/kt-app-shell.d.ts",
       "default": "./dist/components/navigation/kt-app-shell/kt-app-shell.js"
@@ -306,6 +314,10 @@
     "./components/navigation/kt-sub-menu-navigation": {
       "types": "./dist/components/navigation/kt-sub-menu-navigation/kt-sub-menu-navigation.d.ts",
       "default": "./dist/components/navigation/kt-sub-menu-navigation/kt-sub-menu-navigation.js"
+    },
+    "./components/navigation/kt-bottom-nav": {
+      "types": "./dist/components/navigation/kt-bottom-nav/kt-bottom-nav.d.ts",
+      "default": "./dist/components/navigation/kt-bottom-nav/kt-bottom-nav.js"
     },
     "./components/navigation/kt-tabs": {
       "types": "./dist/components/navigation/kt-tabs/kt-tabs.d.ts",

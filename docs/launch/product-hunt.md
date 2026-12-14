@@ -8,7 +8,7 @@
 
 **Description** (260 characters at most):
 
-> Eighty components for dashboards, admin tools and forms — tables, date
+> Eighty-three components for dashboards, admin tools and forms — tables, date
 > pickers, a command palette, charts. Standard custom elements, so they run in
 > React, Vue, Angular, Svelte or plain HTML. Theme them in one line. Free and
 > open source.

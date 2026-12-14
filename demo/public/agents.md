@@ -80,6 +80,7 @@ writing a control of your own.
 - `kt-otp-input` — A one-time code — the six digits of a sign-in, a verification, a second factor — one box per character.
 - `kt-prompt-input` — The field a person writes to an assistant in: it grows with what is written, sends on Enter, and shows the sending on its own send button.
 - `kt-radio-group` — One choice among a few, all visible at once.
+- `kt-rating` — A rating out of a few stars, either one to give or one to show.
 - `kt-select` — A single-choice dropdown.
 - `kt-slider` — A value picked by sliding along a range: a volume, a threshold, or with `range`, a price between two ends.
 - `kt-textarea` — A multi-line field, with the same borderless fill and outline states as `<kt-input>`.
@@ -89,6 +90,7 @@ writing a control of your own.
 ### Navigation
 
 - `kt-app-shell` — The frame of an application: a header along the top, a sidebar down the side, and the content, which scrolls on its own.
+- `kt-bottom-nav` — The tab bar along the bottom of a phone screen: three to five destinations, each an icon over its label, within reach of the thumb.
 - `kt-breadcrumb` — A trail showing where the current page sits.
 - `kt-footer` — The site footer: a contentinfo landmark holding the brand and a word about the product, columns of links, actions, and a legal line under them.
 - `kt-header` — The application header: a banner landmark holding the brand, the primary navigation and a row of actions.
@@ -124,6 +126,7 @@ writing a control of your own.
 
 ### Data
 
+- `kt-carousel` — A row of slides that scrolls sideways, one stop at a time: cards, pictures, testimonials.
 - `kt-chart` — A chart, drawn from the token layer: line, area and bar — stacked, sideways or mixed — plus scatter, bubble, pie, doughnut, polar area and radar.
 - `kt-chat-message` — One message of a conversation with an assistant.
 - `kt-description-list` — Terms and their details — an invoice's number, customer and amount; a person's email and role — the body of a detail page.

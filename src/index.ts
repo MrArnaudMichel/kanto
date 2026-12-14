@@ -62,6 +62,8 @@ export { KtTimeInput } from './components/forms/kt-time-input/kt-time-input.js';
 export type { KtHourCycle } from './components/forms/kt-time-input/kt-time-input.js';
 export { KtToggle } from './components/forms/kt-toggle/kt-toggle.js';
 export type { KtToggleSize } from './components/forms/kt-toggle/kt-toggle.js';
+export { KtRating } from './components/forms/kt-rating/kt-rating.js';
+export type { KtRatingSize } from './components/forms/kt-rating/kt-rating.js';
 
 // === NAVIGATION ===
 export { KtBreadcrumb } from './components/navigation/kt-breadcrumb/kt-breadcrumb.js';
@@ -73,6 +75,7 @@ export type {
   KtSegmentedSize,
 } from './components/navigation/kt-segmented-control/kt-segmented-control.js';
 export { KtSubMenuNavigation } from './components/navigation/kt-sub-menu-navigation/kt-sub-menu-navigation.js';
+export { KtBottomNav } from './components/navigation/kt-bottom-nav/kt-bottom-nav.js';
 export { KtTabs } from './components/navigation/kt-tabs/kt-tabs.js';
 export { KtSteps } from './components/navigation/kt-steps/kt-steps.js';
 export type { KtStep, KtStepsOrientation } from './components/navigation/kt-steps/kt-steps.js';
@@ -215,6 +218,7 @@ export { KtSidePanel } from './components/overlays/kt-side-panel/kt-side-panel.j
 
 // === DATA ===
 export { KtChart } from './components/data/kt-chart/kt-chart.js';
+export { KtCarousel } from './components/data/kt-carousel/kt-carousel.js';
 export type {
   KtChartType,
   KtMark,

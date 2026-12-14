@@ -64,6 +64,7 @@ import { KtSelect as KtSelectElement } from '../components/forms/kt-select/kt-se
 import { KtSteps as KtStepsElement } from '../components/navigation/kt-steps/kt-steps.js';
 import { KtNumberInput as KtNumberInputElement } from '../components/forms/kt-number-input/kt-number-input.js';
 import { KtSlider as KtSliderElement } from '../components/forms/kt-slider/kt-slider.js';
+import { KtRating as KtRatingElement } from '../components/forms/kt-rating/kt-rating.js';
 import { KtTextarea as KtTextareaElement } from '../components/forms/kt-textarea/kt-textarea.js';
 import { KtTimeInput as KtTimeInputElement } from '../components/forms/kt-time-input/kt-time-input.js';
 import { KtToggle as KtToggleElement } from '../components/forms/kt-toggle/kt-toggle.js';
@@ -71,6 +72,7 @@ import { KtBreadcrumb as KtBreadcrumbElement } from '../components/navigation/kt
 import { KtPageHeader as KtPageHeaderElement } from '../components/navigation/kt-page-header/kt-page-header.js';
 import { KtSegmentedControl as KtSegmentedControlElement } from '../components/navigation/kt-segmented-control/kt-segmented-control.js';
 import { KtSubMenuNavigation as KtSubMenuNavigationElement } from '../components/navigation/kt-sub-menu-navigation/kt-sub-menu-navigation.js';
+import { KtBottomNav as KtBottomNavElement } from '../components/navigation/kt-bottom-nav/kt-bottom-nav.js';
 import { KtTabs as KtTabsElement } from '../components/navigation/kt-tabs/kt-tabs.js';
 import { KtHeader as KtHeaderElement } from '../components/navigation/kt-header/kt-header.js';
 import { KtFooter as KtFooterElement } from '../components/navigation/kt-footer/kt-footer.js';
@@ -90,6 +92,7 @@ import { KtCommandPalette as KtCommandPaletteElement } from '../components/overl
 import { KtModal as KtModalElement } from '../components/overlays/kt-modal/kt-modal.js';
 import { KtSidePanel as KtSidePanelElement } from '../components/overlays/kt-side-panel/kt-side-panel.js';
 import { KtChart as KtChartElement } from '../components/data/kt-chart/kt-chart.js';
+import { KtCarousel as KtCarouselElement } from '../components/data/kt-carousel/kt-carousel.js';
 import { KtMeter as KtMeterElement } from '../components/data/kt-meter/kt-meter.js';
 import { KtPagination as KtPaginationElement } from '../components/data/kt-pagination/kt-pagination.js';
 import { KtStat as KtStatElement } from '../components/data/kt-stat/kt-stat.js';
@@ -254,6 +257,13 @@ export const KtToggle = createComponent({
   events: { onKtChange: 'kt-change' as Kt<{ checked: boolean }> },
 });
 
+export const KtRating = createComponent({
+  tagName: 'kt-rating',
+  elementClass: KtRatingElement,
+  react: React,
+  events: { onKtChange: 'kt-change' as Kt<{ value: number }> },
+});
+
 export const KtCalendar = createComponent({
   tagName: 'kt-calendar',
   elementClass: KtCalendarElement,
@@ -350,6 +360,13 @@ export const KtBreadcrumb = createComponent({
 export const KtSubMenuNavigation = createComponent({
   tagName: 'kt-sub-menu-navigation',
   elementClass: KtSubMenuNavigationElement,
+  react: React,
+  events: { onKtNavigate: 'kt-navigate' as Kt<unknown> },
+});
+
+export const KtBottomNav = createComponent({
+  tagName: 'kt-bottom-nav',
+  elementClass: KtBottomNavElement,
   react: React,
   events: { onKtNavigate: 'kt-navigate' as Kt<unknown> },
 });
@@ -509,6 +526,13 @@ export const KtChart = createComponent({
     onKtPointHover: 'kt-point-hover' as Kt<{ index: number; series: number }>,
     onKtSeriesToggle: 'kt-series-toggle' as Kt<{ series: number; hidden: boolean }>,
   },
+});
+
+export const KtCarousel = createComponent({
+  tagName: 'kt-carousel',
+  elementClass: KtCarouselElement,
+  react: React,
+  events: { onKtSlideChange: 'kt-slide-change' as Kt<{ index: number }> },
 });
 
 export const KtTable = createComponent({

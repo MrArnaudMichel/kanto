@@ -136,6 +136,30 @@ export interface KtStrings {
   next: string;
   pageOf: (page: number, total: number) => string;
   moreActions: string;
+  /** `kt-bottom-nav`'s landmark. */
+  mainNavigation: string;
+
+  // --- Rating ---
+  /** `kt-rating`'s group, when it has no label. */
+  rating: string;
+  /** One star's choice: "3 stars". */
+  stars: (count: number) => string;
+  /** A read-only rating, as one sentence: "3.5 out of 5". */
+  ratingOf: (value: number, max: number) => string;
+  /** A required rating not yet given. */
+  ratingRequired: string;
+
+  // --- Carousel ---
+  carousel: string;
+  /** What a screen reader calls the carousel and each slide, in place of "region" and "group". */
+  carouselRole: string;
+  slideRole: string;
+  previousSlide: string;
+  nextSlide: string;
+  /** A slide's name: "2 of 5". */
+  slideOf: (slide: number, total: number) => string;
+  /** A dot under the carousel: "Go to slide 2". */
+  goToSlide: (slide: number) => string;
 
   // --- Groups and sections ---
   /** A button or choice group with no label of its own. */
@@ -283,6 +307,20 @@ export const defaultStrings: Readonly<KtStrings> = Object.freeze({
   next: 'Next',
   pageOf: (page: number, total: number) => `Page ${page} / ${total}`,
   moreActions: 'More actions',
+  mainNavigation: 'Main navigation',
+
+  rating: 'Rating',
+  stars: (count: number) => (count === 1 ? '1 star' : `${count} stars`),
+  ratingOf: (value: number, max: number) => `${value} out of ${max}`,
+  ratingRequired: 'Choose a rating.',
+
+  carousel: 'Carousel',
+  carouselRole: 'carousel',
+  slideRole: 'slide',
+  previousSlide: 'Previous slide',
+  nextSlide: 'Next slide',
+  slideOf: (slide: number, total: number) => `${slide} of ${total}`,
+  goToSlide: (slide: number) => `Go to slide ${slide}`,
 
   options: 'Options',
   formSection: 'Form section',

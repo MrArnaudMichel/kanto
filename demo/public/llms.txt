@@ -1,6 +1,6 @@
 # Kanto
 
-> Eighty accessible web components for dashboards, admin tools and forms,
+> Eighty-three accessible web components for dashboards, admin tools and forms,
 > shipped as standard custom elements: the same `<kt-button>` runs in React,
 > Vue, Angular, Svelte and plain HTML. Two themes, themeable in one line.
 
@@ -67,6 +67,7 @@ In a project, every page below is also at
 - [kt-otp-input](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-otp-input/kt-otp-input.md): A one-time code — the six digits of a sign-in, a verification, a second factor — one box per character.
 - [kt-prompt-input](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-prompt-input/kt-prompt-input.md): The field a person writes to an assistant in: it grows with what is written, sends on Enter, and shows the sending on its own send button.
 - [kt-radio-group](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-radio-group/kt-radio-group.md): One choice among a few, all visible at once.
+- [kt-rating](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-rating/kt-rating.md): A rating out of a few stars, either one to give or one to show.
 - [kt-select](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-select/kt-select.md): A single-choice dropdown.
 - [kt-slider](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-slider/kt-slider.md): A value picked by sliding along a range: a volume, a threshold, or with `range`, a price between two ends.
 - [kt-textarea](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/forms/kt-textarea/kt-textarea.md): A multi-line field, with the same borderless fill and outline states as `<kt-input>`.
@@ -76,6 +77,7 @@ In a project, every page below is also at
 ### Navigation
 
 - [kt-app-shell](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/navigation/kt-app-shell/kt-app-shell.md): The frame of an application: a header along the top, a sidebar down the side, and the content, which scrolls on its own.
+- [kt-bottom-nav](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/navigation/kt-bottom-nav/kt-bottom-nav.md): The tab bar along the bottom of a phone screen: three to five destinations, each an icon over its label, within reach of the thumb.
 - [kt-breadcrumb](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/navigation/kt-breadcrumb/kt-breadcrumb.md): A trail showing where the current page sits.
 - [kt-footer](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/navigation/kt-footer/kt-footer.md): The site footer: a contentinfo landmark holding the brand and a word about the product, columns of links, actions, and a legal line under them.
 - [kt-header](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/navigation/kt-header/kt-header.md): The application header: a banner landmark holding the brand, the primary navigation and a row of actions.
@@ -111,6 +113,7 @@ In a project, every page below is also at
 
 ### Data
 
+- [kt-carousel](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/data/kt-carousel/kt-carousel.md): A row of slides that scrolls sideways, one stop at a time: cards, pictures, testimonials.
 - [kt-chart](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/data/kt-chart/kt-chart.md): A chart, drawn from the token layer: line, area and bar — stacked, sideways or mixed — plus scatter, bubble, pie, doughnut, polar area and radar.
 - [kt-chat-message](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/data/kt-chat-message/kt-chat-message.md): One message of a conversation with an assistant.
 - [kt-description-list](https://raw.githubusercontent.com/MrArnaudMichel/kanto/main/src/components/data/kt-description-list/kt-description-list.md): Terms and their details — an invoice's number, customer and amount; a person's email and role — the body of a detail page.

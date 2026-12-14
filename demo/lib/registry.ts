@@ -719,6 +719,23 @@ const EXAMPLES: Record<string, () => TemplateResult> = {
       </kt-label-input>
     </div>`,
 
+  'kt-bottom-nav': () =>
+    html`<div
+      style="max-width:390px;border:1px solid var(--border-subtle);border-radius:var(--border-radius-card);overflow:hidden"
+    >
+      <div class="muted" style="padding:24px;min-height:120px">The page</div>
+      <kt-bottom-nav
+        active-href="#/home"
+        .items=${[
+          { label: 'Home', href: '#/home', icon: 'house' },
+          { label: 'Inbox', href: '#/inbox', icon: 'inbox', badge: '4' },
+          { label: 'Search', href: '#/search', icon: 'search' },
+          { label: 'Settings', href: '#/settings', icon: 'settings' },
+        ]}
+        @kt-navigate=${(event: Event) => event.preventDefault()}
+      ></kt-bottom-nav>
+    </div>`,
+
   'kt-slider': () =>
     html`<div class="demo-stack" style="max-width:420px">
       <kt-slider label="Volume" value="40" show-value></kt-slider>
@@ -732,6 +749,13 @@ const EXAMPLES: Record<string, () => TemplateResult> = {
         show-value
         .format=${(n: number) => `$${n.toLocaleString('en-US')}`}
       ></kt-slider>
+    </div>`,
+
+  'kt-rating': () =>
+    html`<div class="demo-stack">
+      <kt-rating label="Your rating" value="4"></kt-rating>
+      <kt-rating label="Average of 128 reviews" readonly value="4.3" size="small"></kt-rating>
+      <kt-rating label="Unavailable" disabled value="2"></kt-rating>
     </div>`,
 
   'kt-toggle': () =>
@@ -1756,6 +1780,17 @@ const EXAMPLES: Record<string, () => TemplateResult> = {
     </div>`,
 
   'kt-table': tablePreview,
+
+  'kt-carousel': () =>
+    html`<kt-carousel label="Plans" per-view="2" style="max-width:560px">
+      ${['Starter', 'Team', 'Business', 'Enterprise'].map(
+        (name, index) =>
+          html`<kt-card>
+            <strong slot="header">${name}</strong>
+            <p class="muted">Plan ${index + 1} of 4 — swipe, or use the arrows below.</p>
+          </kt-card>`,
+      )}
+    </kt-carousel>`,
 
   'kt-pagination': () => html`<kt-pagination page="2" total-pages="7"></kt-pagination>`,
 };

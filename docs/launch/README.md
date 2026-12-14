@@ -26,7 +26,7 @@ and the topics up to date (run by hand, once approved):
 
 ```sh
 gh repo edit MrArnaudMichel/kanto \
-  --description "Eighty accessible web components for dashboards, admin tools and forms — themeable in one line, in React, Vue, Angular, Svelte or plain HTML." \
+  --description "Eighty-three accessible web components for dashboards, admin tools and forms — themeable in one line, in React, Vue, Angular, Svelte or plain HTML." \
   --add-topic ui-library --add-topic component-library --add-topic typescript \
   --add-topic angular --add-topic svelte --add-topic dark-mode \
   --add-topic data-table --add-topic date-picker --add-topic mcp-server \

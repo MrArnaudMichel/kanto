@@ -48,6 +48,9 @@ import type {
   KtSteps,
   KtLabelInput,
   KtToggle,
+  KtRating,
+  KtBottomNav,
+  KtCarousel,
   KtSelect,
   KtCheckbox,
   KtCalendar,
@@ -176,6 +179,7 @@ declare module 'react' {
       >;
       'kt-label-input': KtProps<KtLabelInput>;
       'kt-toggle': KtProps<KtToggle, { 'kt-change': { checked: boolean } }>;
+      'kt-rating': KtProps<KtRating, { 'kt-change': { value: number } }>;
       'kt-calendar': KtProps<KtCalendar, { 'kt-change': { value: string } }>;
       'kt-date-input': KtProps<KtDateInput, { 'kt-change': { value: string | null } }>;
       'kt-time-input': KtProps<KtTimeInput, { 'kt-change': { value: string | null } }>;
@@ -210,6 +214,7 @@ declare module 'react' {
         { 'kt-navigate': { item: KtBreadcrumbItem; index: number } }
       >;
       'kt-sub-menu-navigation': KtProps<KtSubMenuNavigation, { 'kt-navigate': unknown }>;
+      'kt-bottom-nav': KtProps<KtBottomNav, { 'kt-navigate': unknown }>;
       'kt-page-header': KtProps<KtPageHeader>;
       'kt-segmented-control': KtProps<
         KtSegmentedControl,
@@ -303,6 +308,7 @@ declare module 'react' {
       >;
       'kt-side-panel': KtProps<KtSidePanel, { 'kt-close': never }>;
       'kt-confirm-dialog': KtProps<KtConfirmDialog, { 'kt-confirm': never; 'kt-cancel': never }>;
+      'kt-carousel': KtProps<KtCarousel, { 'kt-slide-change': { index: number } }>;
       'kt-chart': KtProps<
         KtChart,
         {

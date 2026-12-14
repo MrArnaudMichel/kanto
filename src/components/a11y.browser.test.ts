@@ -14,6 +14,7 @@ import '../styles.css';
 import '../index.js';
 import type {
   KtEmptyPage,
+  KtBottomNav,
   KtBlogPost,
   KtPostGrid,
   KtFaq,
@@ -230,6 +231,23 @@ const CASES: Record<string, Case> = {
     </kt-radio-group>`,
   },
   'kt-toggle': { markup: '<kt-toggle>Notifications</kt-toggle>' },
+  'kt-rating': { markup: '<kt-rating label="Your rating" value="3"></kt-rating>' },
+  'kt-rating readonly': {
+    markup: '<kt-rating readonly value="4.5"></kt-rating>',
+  },
+  'kt-bottom-nav': {
+    markup: '<kt-bottom-nav active-href="/"></kt-bottom-nav>',
+    setup: (el) => {
+      (el as KtBottomNav).items = [
+        { label: 'Home', href: '/', icon: 'house' },
+        { label: 'Inbox', href: '/inbox', icon: 'inbox', badge: '4' },
+      ];
+    },
+  },
+  'kt-carousel': {
+    markup:
+      '<kt-carousel label="Featured" style="width: 300px"><div>One</div><div>Two</div><div>Three</div></kt-carousel>',
+  },
   'kt-breadcrumb': {
     markup: '<kt-breadcrumb></kt-breadcrumb>',
     setup: (el) => {

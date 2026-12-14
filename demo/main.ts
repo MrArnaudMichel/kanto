@@ -153,7 +153,7 @@ const HOME: Route = {
   group: '',
   page: () => html``,
   description:
-    'Eighty accessible web components for dashboards, admin tools and forms. Themeable in one line, in React, Vue, Angular, Svelte or plain HTML. Free and open source.',
+    'Eighty-three accessible web components for dashboards, admin tools and forms. Themeable in one line, in React, Vue, Angular, Svelte or plain HTML. Free and open source.',
 };
 
 /** Kanto SaaS Pro: full width, like the home page. */
